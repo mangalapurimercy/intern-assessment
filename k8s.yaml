@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: assessment
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intern-assessment
+  namespace: assessment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: intern-assessment
+  template:
+    metadata:
+      labels:
+        app: intern-assessment
+    spec:
+      containers:
+        - name: intern-assessment
+          image: mercymangalapuiri/intern-assessment:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: intern-assessment
+  namespace: assessment
+spec:
+  type: ClusterIP
+  selector:
+    app: intern-assessment
+  ports:
+    - port: 80
+      targetPort: 8080
